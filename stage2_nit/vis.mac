@@ -1,0 +1,20 @@
+# =================================================================
+#  Stage-2 visualisation macro
+#  Run with: ./emulsion   (no arguments)
+# =================================================================
+/run/initialize
+/source/file stage2_source.dat
+/source/mode tabulated
+
+/vis/open OGL 800x600
+/vis/drawVolume
+/vis/modeling/trajectories/create/drawByParticleID
+/vis/modeling/trajectories/drawByParticleID-0/set neutron green
+/vis/modeling/trajectories/drawByParticleID-0/set proton red
+/vis/modeling/trajectories/drawByParticleID-0/set gamma yellow
+/vis/modeling/trajectories/drawByParticleID-0/set e- blue
+/vis/scene/add/trajectories smooth
+/vis/scene/endOfEventAction accumulate
+
+# A handful of test events to look at recoil-proton tracks.
+/run/beamOn 100

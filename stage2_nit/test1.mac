@@ -1,0 +1,8 @@
+/run/numberOfThreads 8
+/run/initialize
+/source/file stage2_source.dat
+/source/mode tabulated
+/run/verbose 0
+/event/verbose 0
+/tracking/verbose 0
+/run/beamOn 50000000

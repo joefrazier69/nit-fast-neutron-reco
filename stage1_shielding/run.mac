@@ -1,0 +1,16 @@
+# =================================================================
+#  Stage-1 production macro
+#  Propagates 1e9 Watt-spectrum neutrons through the VVER-1200
+#  radial slab and writes the scoring spectrum to STAGE1_spectrum.root.
+# =================================================================
+
+# Multi-threaded execution. Adjust to your CPU.
+
+
+# Quiet output for production — comment out for debugging.
+/run/verbose      0
+/event/verbose    0
+/tracking/verbose 0
+
+# Fire 1e9 primaries.
+/run/beamOn 10000000
