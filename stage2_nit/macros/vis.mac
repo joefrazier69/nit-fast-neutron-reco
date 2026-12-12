@@ -1,0 +1,43 @@
+# vis.mac — NIT-only detector
+# run with: ./emulsion macros/vis_NIT_only.mac
+# Colours: light-green=gamma, white=neutron, RED=proton, grey=electron
+# Geometry volumes: NITLayer1 | PlasticBase1 | NITLayer2
+/run/initialize
+/vis/open TSG
+/vis/drawVolume
+/vis/viewer/set/viewpointThetaPhi 75 200
+/vis/viewer/zoom 200
+/vis/viewer/set/autoRefresh true
+/vis/geometry/set/visibility World          0 false
+/vis/geometry/set/visibility NITLayer1      0 true
+/vis/geometry/set/colour     NITLayer1      0 0.0 1.0 0.0 0.9
+/vis/geometry/set/forceSolid NITLayer1
+/vis/geometry/set/visibility PlasticBase1   0 true
+/vis/geometry/set/colour     PlasticBase1   0 0.6 0.8 1.0 0.5
+/vis/geometry/set/forceSolid PlasticBase1
+/vis/geometry/set/visibility NITLayer2      0 true
+/vis/geometry/set/colour     NITLayer2      0 0.0 1.0 0.0 0.9
+/vis/geometry/set/forceSolid NITLayer2
+/tracking/storeTrajectory 1
+/vis/scene/add/trajectories smooth rich
+/vis/scene/endOfEventAction accumulate 500
+/vis/modeling/trajectories/create/drawByParticleID
+/vis/modeling/trajectories/drawByParticleID-0/set gamma lightgreen
+/vis/modeling/trajectories/drawByParticleID-0/default/setLineWidth 1
+/vis/modeling/trajectories/drawByParticleID-0/set neutron white
+/vis/modeling/trajectories/drawByParticleID-0/default/setLineWidth 3
+/vis/modeling/trajectories/drawByParticleID-0/set proton red
+/vis/modeling/trajectories/drawByParticleID-0/default/setDrawStepPts true
+/vis/modeling/trajectories/drawByParticleID-0/default/setStepPtsSize  15
+/vis/modeling/trajectories/drawByParticleID-0/default/setLineWidth     4
+/vis/modeling/trajectories/drawByParticleID-0/set e- grey
+/vis/modeling/trajectories/drawByParticleID-0/default/setLineWidth 1
+# Filter OUT unwanted particles
+/vis/filtering/trajectories/create/particleFilter
+/vis/filtering/trajectories/particleFilter-0/add e+
+/vis/filtering/trajectories/particleFilter-0/add alpha
+/vis/filtering/trajectories/particleFilter-0/add GenericIon
+/vis/filtering/trajectories/particleFilter-0/invert true
+# Events
+/run/beamOn 100
+/vis/viewer/flush

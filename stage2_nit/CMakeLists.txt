@@ -1,27 +1,34 @@
-cmake_minimum_required(VERSION 3.16 FATAL_ERROR)
-project(emulsion)
+cmake_minimum_required(VERSION 3.16)
+project(EMULSION VERSION 1.0 LANGUAGES CXX)
 
-# ── Geant4 ───────────────────────────────────────────────────────
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
 find_package(Geant4 REQUIRED ui_all vis_all)
-include(${Geant4_USE_FILE})
+find_package(ROOT REQUIRED COMPONENTS Core RIO Tree Hist)
 
-# ── Source / headers ─────────────────────────────────────────────
+include(${Geant4_USE_FILE})
+include(${ROOT_USE_FILE})
+
 include_directories(${PROJECT_SOURCE_DIR}/include)
 
-file(GLOB sources ${PROJECT_SOURCE_DIR}/src/*.cc)
-file(GLOB headers ${PROJECT_SOURCE_DIR}/include/*.hh)
+file(GLOB SOURCES ${PROJECT_SOURCE_DIR}/src/*.cc)
 
-# ── Executable ───────────────────────────────────────────────────
-add_executable(emulsion sim2.cc ${sources} ${headers})
-target_link_libraries(emulsion ${Geant4_LIBRARIES})
+add_executable(emulsion sim2.cc ${SOURCES})
 
-# ── Copy macros and the Stage-1 source spectrum into build dir ───
-set(RUN_FILES test1.mac vis.mac stage2_source.dat)
-foreach(_f ${RUN_FILES})
-    if(EXISTS ${PROJECT_SOURCE_DIR}/${_f})
-        configure_file(
-            ${PROJECT_SOURCE_DIR}/${_f}
-            ${PROJECT_BINARY_DIR}/${_f}
-            COPYONLY)
-    endif()
+target_link_libraries(emulsion
+    ${Geant4_LIBRARIES}
+    ${ROOT_LIBRARIES})
+
+# Copy macros to build directory
+file(GLOB MACROS ${PROJECT_SOURCE_DIR}/macros/*.mac)
+foreach(MAC ${MACROS})
+    configure_file(${MAC}
+        ${PROJECT_BINARY_DIR}/${MAC_NAME} COPYONLY)
+    get_filename_component(MAC_NAME ${MAC} NAME)
+    configure_file(${MAC}
+        ${PROJECT_BINARY_DIR}/${MAC_NAME} COPYONLY)
 endforeach()
+
+message(STATUS "Geant4 version : ${Geant4_VERSION}")
+message(STATUS "ROOT version   : ${ROOT_VERSION}")

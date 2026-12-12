@@ -23,8 +23,9 @@ The study has two Geant4 steps and one analysis step:
 ```
 stage1_shielding/     Step 1: Geant4 code, CMakeLists.txt, run.mac, vis.mac
 stage1_to_stage2.py   converts the Step-1 histogram into the Step-2 source file
-stage2_nit/           Step 2: Geant4 code, CMakeLists.txt, test1.mac, vis.mac,
-                      stage2_source.dat (the Step-1 spectrum used in the paper)
+stage2_nit/           Step 2: Geant4 code, CMakeLists.txt, macros/ (test1.mac,
+                      vis.mac), stage2_source.dat (the Step-1 spectrum used in
+                      the paper)
 analysis/
   efficiency_NIT.C    detection efficiency vs true neutron energy (ROOT macro)
   nn_AB.py            classical estimates and ResNet training/evaluation
@@ -33,7 +34,8 @@ analysis/
 ## Requirements
 
 - Geant4 11.2.1 (with UI and visualisation drivers) and CMake ≥ 3.16
-- ROOT 6 (for `efficiency_NIT.C`)
+  (the paper used CMake 3.28 and GCC 13 on Linux)
+- ROOT 6 (needed to build Step 2 and for `efficiency_NIT.C`)
 - Python 3 with `numpy`, `pandas`, `scipy`, `matplotlib`, `scikit-learn`,
   `uproot` and `torch`
 
@@ -61,7 +63,8 @@ source neutrons) is already included.
 
 ```bash
 cd stage2_nit && mkdir build && cd build
-cmake .. && make -j
+cmake .. && make -j                 # also copies macros/*.mac into build/
+cp ../stage2_source.dat .
 ./emulsion test1.mac                # 5×10⁷ events, writes EMULSION_output.root
 ```
 
@@ -88,8 +91,7 @@ paper is "Option B" (17 inputs).
 - The grain count and grain density used as network inputs are modelled from
   the simulated energy deposit (Poisson, 2600 grains per MeV); they are a
   simplified stand-in for a real NIT grain-response model.
-- The Step-2 `CMakeLists.txt` and `vis.mac` were rewritten for this repository;
-  all other files are as used for the paper.
+- All source files, build files and macros are as used for the paper.
 - The Step-2 output file `EMULSION_output.root` is available from the authors
   on request.
 
